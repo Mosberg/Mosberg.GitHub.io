@@ -5,7 +5,7 @@
     <link>https://mosberg.github.io/</link>
     <atom:link href="https://mosberg.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automatically updated feed of Mosberg's open-source repositories.</description>
-    <lastBuildDate>Sun, 13 Dec 2026 03:24:18 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 03:42:23 GMT</lastBuildDate>
     <item>
       <title>blockbench-5.2.4-ai (JavaScript)</title>
       <link>https://github.com/Mosberg/blockbench-5.2.4-ai</link>
