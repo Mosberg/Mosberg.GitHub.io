@@ -6,34 +6,36 @@
  * and writes data/profile.json, data/repos.json, and feed.xml.
  */
 
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT_DIR = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const ROOT_DIR = path.resolve(__dirname, "..");
+const DATA_DIR = path.join(ROOT_DIR, "data");
 
-const USERNAME = process.env.GITHUB_USERNAME || 'Mosberg';
+const USERNAME = process.env.GITHUB_USERNAME || "Mosberg";
 const EXCLUDED_REPOS = new Set([`${USERNAME.toLowerCase()}.github.io`]);
-const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
+const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
 
 const HEADERS = {
-  Accept: 'application/vnd.github+json',
-  'User-Agent': 'Mosberg-GitHub-IO-Sync/1.0',
+  Accept: "application/vnd.github+json",
+  "User-Agent": "Mosberg-GitHub-IO-Sync/1.0",
   ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
 };
 
 async function ghFetch(url, { raw = false } = {}) {
   const res = await fetch(url, {
     headers: raw
-      ? { ...HEADERS, Accept: 'application/vnd.github.raw+json' }
+      ? { ...HEADERS, Accept: "application/vnd.github.raw+json" }
       : HEADERS,
   });
   if (res.status === 404) return null;
   if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(`GitHub API ${res.status} for ${url}: ${text.slice(0, 200)}`);
+    const text = await res.text().catch(() => "");
+    throw new Error(
+      `GitHub API ${res.status} for ${url}: ${text.slice(0, 200)}`,
+    );
   }
   return raw ? res.text() : res.json();
 }
@@ -41,42 +43,44 @@ async function ghFetch(url, { raw = false } = {}) {
 function inferCategory(repo) {
   const haystack = [
     repo.name,
-    repo.description || '',
+    repo.description || "",
     ...(repo.topics || []),
-    repo.language || '',
+    repo.language || "",
   ]
-    .join(' ')
+    .join(" ")
     .toLowerCase();
 
   if (
     /(unturned|minecraft|minescape|kanto|modding|modder|forge|fabric|u3-sdk|blockbench)/.test(
-      haystack
+      haystack,
     )
   ) {
-    return 'modding';
+    return "modding";
   }
   if (
     /(comfyui|lm-studio|local-llm|stable-diffusion|sdxl|lora|generative-ai|\bai\b|llm|heroloom)/.test(
-      haystack
+      haystack,
     )
   ) {
-    return 'ai';
+    return "ai";
   }
-  if (/(sprite|pixel|aseprite|pokesprite|lpc|manga|comic|asset)/.test(haystack)) {
-    return 'creative';
+  if (
+    /(sprite|pixel|aseprite|pokesprite|lpc|manga|comic|asset)/.test(haystack)
+  ) {
+    return "creative";
   }
-  return 'devtools';
+  return "devtools";
 }
 
 function extractReadmeSummary(markdown) {
-  if (!markdown) return '';
+  if (!markdown) return "";
   const lines = markdown.split(/\r?\n/);
   const para = [];
   let inCode = false;
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
-    if (line.startsWith('```')) {
+    if (line.startsWith("```")) {
       inCode = !inCode;
       continue;
     }
@@ -87,28 +91,28 @@ function extractReadmeSummary(markdown) {
     }
     // Skip headings, badges, HTML tags, blockquotes, horizontal rules
     if (
-      line.startsWith('#') ||
-      line.startsWith('![') ||
-      line.startsWith('[![') ||
-      line.startsWith('<') ||
-      line.startsWith('---') ||
-      line.startsWith('===')
+      line.startsWith("#") ||
+      line.startsWith("![") ||
+      line.startsWith("[![") ||
+      line.startsWith("<") ||
+      line.startsWith("---") ||
+      line.startsWith("===")
     ) {
       if (para.length > 0) break;
       continue;
     }
     para.push(line);
-    if (para.join(' ').length >= 180) break;
+    if (para.join(" ").length >= 180) break;
   }
 
   const cleaned = para
-    .join(' ')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/[`*_~]/g, '')
-    .replace(/\s+/g, ' ')
+    .join(" ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[`*_~]/g, "")
+    .replace(/\s+/g, " ")
     .trim();
 
-  if (!cleaned) return '';
+  if (!cleaned) return "";
   return cleaned.length > 180 ? `${cleaned.slice(0, 177).trim()}...` : cleaned;
 }
 
@@ -124,23 +128,23 @@ async function mapWithConcurrency(items, limit, fn) {
   }
 
   await Promise.all(
-    Array.from({ length: Math.min(limit, items.length) }, () => worker())
+    Array.from({ length: Math.min(limit, items.length) }, () => worker()),
   );
   return results;
 }
 
 function escapeXml(str) {
   return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
 function buildRssFeed(profile, repos) {
   const items = repos.slice(0, 20).map((r) => {
-    const title = `${r.name}${r.language ? ` (${r.language})` : ''}`;
+    const title = `${r.name}${r.language ? ` (${r.language})` : ""}`;
     const desc =
       r.description || r.readmeSummary || `GitHub repository by ${USERNAME}`;
     const pubDate = new Date(r.pushedAt || r.updatedAt).toUTCString();
@@ -161,7 +165,7 @@ function buildRssFeed(profile, repos) {
     <atom:link href="https://${USERNAME.toLowerCase()}.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automatically updated feed of ${escapeXml(USERNAME)}'s open-source repositories.</description>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-${items.join('\n')}
+${items.join("\n")}
   </channel>
 </rss>
 `;
@@ -175,7 +179,7 @@ async function main() {
   let page = 1;
   while (true) {
     const batch = await ghFetch(
-      `https://api.github.com/users/${USERNAME}/repos?per_page=100&page=${page}&type=owner&sort=pushed`
+      `https://api.github.com/users/${USERNAME}/repos?per_page=100&page=${page}&type=owner&sort=pushed`,
     );
     if (!Array.isArray(batch) || batch.length === 0) break;
     allRepos.push(...batch);
@@ -184,19 +188,19 @@ async function main() {
   }
 
   const filtered = allRepos.filter(
-    (r) => !EXCLUDED_REPOS.has(r.name.toLowerCase()) && !r.private
+    (r) => !EXCLUDED_REPOS.has(r.name.toLowerCase()) && !r.private,
   );
 
   const enriched = await mapWithConcurrency(filtered, 4, async (repo) => {
     const [languages, release, readmeRaw] = await Promise.all([
       ghFetch(repo.languages_url).catch(() => null),
       ghFetch(
-        `https://api.github.com/repos/${USERNAME}/${repo.name}/releases/latest`
+        `https://api.github.com/repos/${USERNAME}/${repo.name}/releases/latest`,
       ).catch(() => null),
       !repo.description
         ? ghFetch(
             `https://api.github.com/repos/${USERNAME}/${repo.name}/readme`,
-            { raw: true }
+            { raw: true },
           ).catch(() => null)
         : Promise.resolve(null),
     ]);
@@ -207,13 +211,13 @@ async function main() {
       repo.homepage ||
       (repo.has_pages
         ? `https://${USERNAME.toLowerCase()}.github.io/${repo.name}/`
-        : '');
+        : "");
 
     return {
       id: repo.id,
       name: repo.name,
       fullName: repo.full_name,
-      description: repo.description || '',
+      description: repo.description || "",
       readmeSummary,
       category,
       htmlUrl: repo.html_url,
@@ -230,7 +234,7 @@ async function main() {
       isArchived: Boolean(repo.archived),
       hasPages: Boolean(repo.has_pages),
       license: repo.license?.spdx_id || repo.license?.name || null,
-      defaultBranch: repo.default_branch || 'main',
+      defaultBranch: repo.default_branch || "main",
       latestRelease: release
         ? {
             tag: release.tag_name,
@@ -247,7 +251,7 @@ async function main() {
 
   // Sort by pushedAt descending
   enriched.sort(
-    (a, b) => new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime()
+    (a, b) => new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime(),
   );
 
   // Aggregate language bytes across non-fork repos (fallback to all if needed)
@@ -265,8 +269,8 @@ async function main() {
   const profileData = {
     login: user.login,
     name: user.name || user.login,
-    bio: user.bio || '',
-    location: user.location || 'Denmark',
+    bio: user.bio || "",
+    location: user.location || "Denmark",
     blog: user.blog || `https://${USERNAME.toLowerCase()}.github.io/`,
     avatarUrl: user.avatar_url,
     htmlUrl: user.html_url,
@@ -288,23 +292,23 @@ async function main() {
 
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fs.writeFile(
-    path.join(DATA_DIR, 'profile.json'),
+    path.join(DATA_DIR, "profile.json"),
     `${JSON.stringify(profileData, null, 2)}\n`,
-    'utf8'
+    "utf8",
   );
   await fs.writeFile(
-    path.join(DATA_DIR, 'repos.json'),
+    path.join(DATA_DIR, "repos.json"),
     `${JSON.stringify(reposPayload, null, 2)}\n`,
-    'utf8'
+    "utf8",
   );
   await fs.writeFile(
-    path.join(ROOT_DIR, 'feed.xml'),
+    path.join(ROOT_DIR, "feed.xml"),
     buildRssFeed(profileData, enriched),
-    'utf8'
+    "utf8",
   );
 
   console.log(
-    `Synced ${enriched.length} repositories (${reposPayload.totalStars} stars) to data/repos.json`
+    `Synced ${enriched.length} repositories (${reposPayload.totalStars} stars) to data/repos.json`,
   );
 }
 

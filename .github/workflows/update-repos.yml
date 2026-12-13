@@ -3,15 +3,15 @@ name: Sync GitHub Repositories
 on:
   schedule:
     # Self-update every 6 hours
-    - cron: '0 */6 * * *'
+    - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
     branches:
       - main
     paths-ignore:
-      - 'data/**'
-      - 'feed.xml'
-      - 'README.md'
+      - "data/**"
+      - "feed.xml"
+      - "README.md"
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
 
       - name: Fetch and enrich repositories
         env:
