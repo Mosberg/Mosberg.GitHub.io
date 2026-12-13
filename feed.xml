@@ -5,27 +5,27 @@
     <link>https://mosberg.github.io/</link>
     <atom:link href="https://mosberg.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automatically updated feed of Mosberg's open-source repositories.</description>
-    <lastBuildDate>Sun, 13 Dec 2026 03:42:23 GMT</lastBuildDate>
-    <item>
-      <title>blockbench-5.2.4-ai (JavaScript)</title>
-      <link>https://github.com/Mosberg/blockbench-5.2.4-ai</link>
-      <guid isPermaLink="true">https://github.com/Mosberg/blockbench-5.2.4-ai</guid>
-      <pubDate>Sun, 13 Dec 2026 00:31:06 GMT</pubDate>
-      <description>Blockbench is a free and open source model editor for low-poly models with pixel art textures. Models can be exported into standardized formats, to be shared, rendered, 3D-print...</description>
-    </item>
+    <lastBuildDate>Sun, 13 Dec 2026 21:08:19 GMT</lastBuildDate>
     <item>
       <title>universal-modder-plus (Python)</title>
       <link>https://github.com/Mosberg/universal-modder-plus</link>
       <guid isPermaLink="true">https://github.com/Mosberg/universal-modder-plus</guid>
-      <pubDate>Sat, 12 Dec 2026 09:38:00 GMT</pubDate>
+      <pubDate>Sun, 13 Dec 2026 04:30:48 GMT</pubDate>
       <description>The agent finds the game, works out the engine and the route, reads the real code, builds the mod, makes art, 3D and sound with &lt;a href=&quot;https://fal.ai&quot;&gt;fal&lt;/a&gt;, tests it in the...</description>
     </item>
     <item>
       <title>Heroloom (TypeScript)</title>
       <link>https://github.com/Mosberg/Heroloom</link>
       <guid isPermaLink="true">https://github.com/Mosberg/Heroloom</guid>
-      <pubDate>Sat, 12 Dec 2026 02:12:01 GMT</pubDate>
+      <pubDate>Sun, 13 Dec 2026 04:00:41 GMT</pubDate>
       <description>Build characters from 657 LPC sprite assets and weave them into descriptions, Stable Diffusion prompts, LM Studio tasks, ComfyUI renders (49 workflows: image, video, music), Voicebox speech and manga/comic pages. A zero-dependency JavaScript studio plus a full Python port. Tuned for an 8 GB GPU.</description>
+    </item>
+    <item>
+      <title>blockbench-5.2.4-ai (JavaScript)</title>
+      <link>https://github.com/Mosberg/blockbench-5.2.4-ai</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/blockbench-5.2.4-ai</guid>
+      <pubDate>Sun, 13 Dec 2026 00:31:06 GMT</pubDate>
+      <description>Blockbench is a free and open source model editor for low-poly models with pixel art textures. Models can be exported into standardized formats, to be shared, rendered, 3D-print...</description>
     </item>
     <item>
       <title>universal-minecraft-modder (JavaScript)</title>
