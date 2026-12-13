@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" fill="none">
+  <defs>
+    <linearGradient id="wmGrad" x1="8" y1="8" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 6H50L66 22V50L50 66H22L6 50V22L22 6Z" fill="#0F1420" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M18 50V22H26L36 37L46 22H54V50H46V33L36 47L26 33V50H18Z" fill="url(#wmGrad)"/>
+  <path d="M36 13L40 18L36 23L32 18L36 13Z" fill="#22D3EE"/>
+  <text x="84" y="42" fill="#F1F5F9" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" letter-spacing="4">MOSBERG</text>
+  <text x="85" y="57" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="500" letter-spacing="2.2">MODS · LOCAL AI · DEV TOOLS</text>
+</svg>

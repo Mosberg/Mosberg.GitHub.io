@@ -1,0 +1,26 @@
+{
+  "name": "Mosberg — Open Source & Modding Showcase",
+  "short_name": "Mosberg",
+  "description": "Self-updating showcase of Mosberg's GitHub repositories: game modding, local AI tooling, and developer utilities.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090B10",
+  "theme_color": "#090B10",
+  "icons": [
+    {
+      "src": "assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

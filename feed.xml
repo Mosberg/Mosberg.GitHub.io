@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Mosberg — GitHub Repositories</title>
+    <link>https://mosberg.github.io/</link>
+    <atom:link href="https://mosberg.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Automatically updated feed of Mosberg's open-source repositories.</description>
+    <lastBuildDate>Sun, 13 Dec 2026 03:19:52 GMT</lastBuildDate>
+    <item>
+      <title>blockbench-5.2.4-ai (JavaScript)</title>
+      <link>https://github.com/Mosberg/blockbench-5.2.4-ai</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/blockbench-5.2.4-ai</guid>
+      <pubDate>Sun, 13 Dec 2026 00:31:06 GMT</pubDate>
+      <description>Blockbench is a free and open source model editor for low-poly models with pixel art textures. Models can be exported into standardized formats, to be shared, rendered, 3D-print...</description>
+    </item>
+    <item>
+      <title>universal-modder-plus (Python)</title>
+      <link>https://github.com/Mosberg/universal-modder-plus</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/universal-modder-plus</guid>
+      <pubDate>Sat, 12 Dec 2026 09:38:00 GMT</pubDate>
+      <description>The agent finds the game, works out the engine and the route, reads the real code, builds the mod, makes art, 3D and sound with &lt;a href=&quot;https://fal.ai&quot;&gt;fal&lt;/a&gt;, tests it in the...</description>
+    </item>
+    <item>
+      <title>Heroloom (TypeScript)</title>
+      <link>https://github.com/Mosberg/Heroloom</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/Heroloom</guid>
+      <pubDate>Sat, 12 Dec 2026 02:12:01 GMT</pubDate>
+      <description>Build characters from 657 LPC sprite assets and weave them into descriptions, Stable Diffusion prompts, LM Studio tasks, ComfyUI renders (49 workflows: image, video, music), Voicebox speech and manga/comic pages. A zero-dependency JavaScript studio plus a full Python port. Tuned for an 8 GB GPU.</description>
+    </item>
+    <item>
+      <title>universal-minecraft-modder (JavaScript)</title>
+      <link>https://github.com/Mosberg/universal-minecraft-modder</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/universal-minecraft-modder</guid>
+      <pubDate>Mon, 07 Dec 2026 18:25:12 GMT</pubDate>
+      <description>A Minecraft Java Edition modding toolkit for Fabric, NeoForge and Forge. It ships in three forms that share one engine:</description>
+    </item>
+    <item>
+      <title>json-studio (TypeScript)</title>
+      <link>https://github.com/Mosberg/json-studio</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/json-studio</guid>
+      <pubDate>Mon, 07 Dec 2026 17:38:12 GMT</pubDate>
+      <description>A privacy-first JSON workbench for Visual Studio Code</description>
+    </item>
+    <item>
+      <title>minescape (Java)</title>
+      <link>https://github.com/Mosberg/minescape</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/minescape</guid>
+      <pubDate>Sat, 05 Dec 2026 22:17:08 GMT</pubDate>
+      <description>MineScape is a RuneScape-inspired Minecraft mod with shared RPG data and separate Fabric and NeoForge integrations. The current implementation is a prototype, not a complete OSR...</description>
+    </item>
+    <item>
+      <title>Awesome-Open-Source-Minecraft-Modding</title>
+      <link>https://github.com/Mosberg/Awesome-Open-Source-Minecraft-Modding</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/Awesome-Open-Source-Minecraft-Modding</guid>
+      <pubDate>Tue, 01 Dec 2026 13:58:53 GMT</pubDate>
+      <description>🚀 Curated collection of the best open-source Minecraft mods, APIs, tools, frameworks, launchers, libraries, and modding resources.</description>
+    </item>
+    <item>
+      <title>project-kanto-unturned (C#)</title>
+      <link>https://github.com/Mosberg/project-kanto-unturned</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/project-kanto-unturned</guid>
+      <pubDate>Mon, 30 Nov 2026 20:21:39 GMT</pubDate>
+      <description>A non-commercial, personal-use total conversion that turns Unturned into the Kanto region: Pokémon roam as animals, you catch them with thrown Poké Balls, battle in the world, c...</description>
+    </item>
+    <item>
+      <title>unturned-modder-plus (Python)</title>
+      <link>https://github.com/Mosberg/unturned-modder-plus</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/unturned-modder-plus</guid>
+      <pubDate>Sat, 28 Nov 2026 11:12:49 GMT</pubDate>
+      <description>An extensible AI modding platform for Unturned. Skills, tools, a knowledge base and provider integrations that take an idea (a new gun, a vehicle, a herd of custom animals) to a...</description>
+    </item>
+    <item>
+      <title>PokeSprite (C++)</title>
+      <link>https://github.com/Mosberg/PokeSprite</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/PokeSprite</guid>
+      <pubDate>Fri, 27 Nov 2026 15:47:41 GMT</pubDate>
+      <description>Animated sprite editor &amp; pixel art tool -- Fork of the last GPLv2 commit of Aseprite</description>
+    </item>
+  </channel>
+</rss>

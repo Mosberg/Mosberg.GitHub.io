@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131926"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </linearGradient>
+    <linearGradient id="forgeGrad" x1="20" y1="24" x2="108" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="cyanEdge" x1="64" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <!-- Octagonal Nordic Shield -->
+  <path d="M38 8H90L120 38V90L90 120H38L8 90V38L38 8Z" fill="url(#bgGrad)" stroke="url(#cyanEdge)" stroke-width="3"/>
+  <path d="M41 15H87L113 41V87L87 113H41L15 87V41L41 15Z" stroke="#F59E0B" stroke-opacity="0.2" stroke-width="1.5"/>
+  <!-- Geometric M Forge Monogram -->
+  <path d="M30 92V38L44 38L64 66L84 38L98 38V92H84V59L64 86L44 59V92H30Z" fill="url(#forgeGrad)"/>
+  <!-- Center Spark Diamond -->
+  <path d="M64 25L70 33L64 41L58 33L64 25Z" fill="#22D3EE"/>
+</svg>

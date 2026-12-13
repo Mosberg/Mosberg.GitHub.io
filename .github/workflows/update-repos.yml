@@ -1,0 +1,51 @@
+name: Sync GitHub Repositories
+
+on:
+  schedule:
+    # Self-update every 6 hours
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'data/**'
+      - 'feed.xml'
+      - 'README.md'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-github-repos
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch and enrich repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Mosberg
+        run: node scripts/sync-repos.mjs
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/profile.json data/repos.json feed.xml
+          if git diff --staged --quiet; then
+            echo "No repository changes detected."
+          else
+            git commit -m "chore(sync): auto-update repository showcase data"
+            git push
+          fi
