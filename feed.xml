@@ -5,20 +5,20 @@
     <link>https://mosberg.github.io/</link>
     <atom:link href="https://mosberg.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automatically updated feed of Mosberg's open-source repositories.</description>
-    <lastBuildDate>Tue, 15 Dec 2026 13:47:18 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 08:25:34 GMT</lastBuildDate>
+    <item>
+      <title>universal-modder-plus (Python)</title>
+      <link>https://github.com/Mosberg/universal-modder-plus</link>
+      <guid isPermaLink="true">https://github.com/Mosberg/universal-modder-plus</guid>
+      <pubDate>Tue, 15 Dec 2026 13:58:22 GMT</pubDate>
+      <description>The agent finds the game, works out the engine and the route, reads the real code, builds the mod, makes art, 3D and sound with &lt;a href=&quot;https://fal.ai&quot;&gt;fal&lt;/a&gt;, tests it in the...</description>
+    </item>
     <item>
       <title>universal-minecraft-modder (JavaScript)</title>
       <link>https://github.com/Mosberg/universal-minecraft-modder</link>
       <guid isPermaLink="true">https://github.com/Mosberg/universal-minecraft-modder</guid>
       <pubDate>Tue, 15 Dec 2026 00:28:37 GMT</pubDate>
       <description>A Minecraft Java Edition modding toolkit for Fabric, NeoForge and Forge. It ships in three forms that share one engine:</description>
-    </item>
-    <item>
-      <title>universal-modder-plus (Python)</title>
-      <link>https://github.com/Mosberg/universal-modder-plus</link>
-      <guid isPermaLink="true">https://github.com/Mosberg/universal-modder-plus</guid>
-      <pubDate>Mon, 14 Dec 2026 14:12:30 GMT</pubDate>
-      <description>The agent finds the game, works out the engine and the route, reads the real code, builds the mod, makes art, 3D and sound with &lt;a href=&quot;https://fal.ai&quot;&gt;fal&lt;/a&gt;, tests it in the...</description>
     </item>
     <item>
       <title>Heroloom (TypeScript)</title>
