@@ -5,12 +5,12 @@
     <link>https://mosberg.github.io/</link>
     <atom:link href="https://mosberg.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automatically updated feed of Mosberg's open-source repositories.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 12:40:30 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 21:54:32 GMT</lastBuildDate>
     <item>
       <title>universal-modder-plus (Python)</title>
       <link>https://github.com/Mosberg/universal-modder-plus</link>
       <guid isPermaLink="true">https://github.com/Mosberg/universal-modder-plus</guid>
-      <pubDate>Thu, 17 Dec 2026 05:55:23 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 13:10:20 GMT</pubDate>
       <description>The agent finds the game, works out the engine and the route, reads the real code, builds the mod, makes art, 3D and sound with &lt;a href=&quot;https://fal.ai&quot;&gt;fal&lt;/a&gt;, tests it in the...</description>
     </item>
     <item>
